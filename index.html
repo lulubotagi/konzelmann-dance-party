@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Konzelmann Dance Party</title>
+  <style>
+    :root {
+      --sunny: #ffe66d;
+      --hot-pink: #ff4f8b;
+      --aqua: #2ee7ff;
+      --lime: #b7ff6a;
+      --purple: #6b4cf6;
+      --orange: #ff9f1c;
+      --night: #1d1a3a;
+      --cream: #fff8e6;
+      --shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: "Baloo 2", "Fredoka One", "Trebuchet MS", system-ui, sans-serif;
+      color: #1b1533;
+      background: radial-gradient(circle at top, #fff6b8, #ffb3d1 40%, #9ce7ff 75%, #7ef29d 100%);
+      overflow-x: hidden;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    .confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .confetti span {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: var(--sunny);
+      opacity: 0.8;
+      border-radius: 50%;
+      animation: floaty 9s linear infinite;
+    }
+
+    .confetti span:nth-child(2n) {
+      width: 10px;
+      height: 14px;
+      border-radius: 4px;
+      background: var(--hot-pink);
+    }
+
+    .confetti span:nth-child(3n) {
+      background: var(--aqua);
+    }
+
+    .confetti span:nth-child(4n) {
+      background: var(--lime);
+    }
+
+    .confetti span:nth-child(5n) {
+      background: var(--orange);
+    }
+
+    @keyframes floaty {
+      0% { transform: translateY(-10vh) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    main {
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px 80px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card {
+      width: min(640px, 92vw);
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 28px;
+      padding: 32px 26px 36px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before,
+    .card::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.25;
+      z-index: 0;
+    }
+
+    .card::before {
+      width: 180px;
+      height: 180px;
+      background: var(--aqua);
+      top: -60px;
+      left: -40px;
+    }
+
+    .card::after {
+      width: 220px;
+      height: 220px;
+      background: var(--hot-pink);
+      bottom: -80px;
+      right: -60px;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      gap: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--night);
+      text-shadow: 3px 4px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      margin: 0;
+      color: #3b2e6b;
+    }
+
+    .move-box {
+      background: var(--cream);
+      border-radius: 20px;
+      padding: 24px 18px;
+      font-size: clamp(1.4rem, 4vw, 2.1rem);
+      font-weight: 700;
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 0 4px rgba(255, 79, 139, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .move-box.pop {
+      animation: pop 0.6s ease;
+      box-shadow: inset 0 0 0 6px rgba(46, 231, 255, 0.4), 0 0 20px rgba(255, 159, 28, 0.4);
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.94) rotate(-2deg); }
+      50% { transform: scale(1.06) rotate(2deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .controls {
+      display: grid;
+      gap: 12px;
+    }
+
+    .big-button {
+      border: none;
+      border-radius: 18px;
+      padding: 18px 26px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #1d1a3a;
+      background: linear-gradient(135deg, #ffe66d, #ffb347, #ff6ad5);
+      box-shadow: 0 14px 24px rgba(255, 106, 213, 0.35);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .big-button:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 18px 28px rgba(255, 106, 213, 0.45);
+    }
+
+    .big-button:active {
+      transform: translateY(2px) scale(0.98);
+    }
+
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .toggle {
+      border-radius: 999px;
+      border: 2px solid rgba(29, 26, 58, 0.2);
+      padding: 10px 16px;
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .toggle.active {
+      background: var(--aqua);
+      border-color: var(--night);
+      transform: translateY(-1px);
+    }
+
+    .dance-floor {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      font-size: 2rem;
+      letter-spacing: 2px;
+    }
+
+    .dancer {
+      animation: groove 1.4s ease-in-out infinite;
+    }
+
+    .dancer:nth-child(2) { animation-delay: 0.2s; }
+    .dancer:nth-child(3) { animation-delay: 0.4s; }
+    .dancer:nth-child(4) { animation-delay: 0.6s; }
+    .dancer:nth-child(5) { animation-delay: 0.8s; }
+
+    @keyframes groove {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-8px) rotate(6deg); }
+    }
+
+    .mode-indicator {
+      font-weight: 700;
+      color: #2b1c67;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff 30%, #ffe66d 60%, #ff4f8b 100%);
+      opacity: 0.9;
+      animation: sparkle 1s ease forwards;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    @keyframes sparkle {
+      0% { transform: scale(0.6) translateY(0); opacity: 1; }
+      100% { transform: scale(1.8) translateY(-40px); opacity: 0; }
+    }
+
+    .footer {
+      font-size: 0.9rem;
+      color: #3a2f65;
+    }
+
+    .party-mode {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+      padding: 12px 0 4px;
+    }
+
+    .pulse {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: #1d1a3a;
+    }
+
+    .pulse-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--hot-pink);
+      box-shadow: 0 0 0 0 rgba(255, 79, 139, 0.6);
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 79, 139, 0.6); }
+      70% { box-shadow: 0 0 0 12px rgba(255, 79, 139, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 79, 139, 0); }
+    }
+
+    @media (max-width: 520px) {
+      .card { padding: 24px 18px 28px; }
+      .big-button { font-size: 1.3rem; }
+      .dance-floor { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="confetti" aria-hidden="true"></div>
+  <main>
+    <section class="card">
+      <div class="content">
+        <h1>Konzelmann Dance Party</h1>
+        <p class="subtitle">Hey Ophelia, Daphne & Violet — let’s get silly!</p>
+        <div id="moveBox" class="move-box">Press the big button to get a move!</div>
+        <div class="controls">
+          <button id="moveButton" class="big-button">🎉 Give Us a Dance Move! 🎉</button>
+          <div class="toggle-row">
+            <button id="soundToggle" class="toggle" aria-pressed="false">🔊 Sound Off</button>
+            <button id="partyToggle" class="toggle" aria-pressed="false">✨ Dance Party Mode</button>
+          </div>
+          <div class="party-mode">
+            <span class="mode-indicator">New move every 10 seconds</span>
+            <span id="pulseLabel" class="pulse" hidden>
+              <span class="pulse-dot"></span>
+              Party Mode is ON!
+            </span>
+          </div>
+        </div>
+        <div class="dance-floor" aria-hidden="true">
+          <span class="dancer">🕺</span>
+          <span class="dancer">💃</span>
+          <span class="dancer">🪩</span>
+          <span class="dancer">🎶</span>
+          <span class="dancer">✨</span>
+        </div>
+        <div class="footer">Tip: Tap the button fast for extra sparkles!</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const moves = [
+      "Wiggle like a jellyfish!",
+      "Spin around 3 times!",
+      "Jump like a frog!",
+      "Do the robot!",
+      "March like a tiny dinosaur!",
+      "Shake your shoulders like a snow globe!",
+      "Hop on one foot, then switch!",
+      "Pretend you are popcorn popping!",
+      "Twirl like a ballerina!",
+      "Freeze, then melt like ice cream!",
+      "Flap like a silly chicken!",
+      "Stomp like a friendly giant!",
+      "Swim through invisible peanut butter!",
+      "Tiptoe like a sneaky cat!",
+      "Bop your head like a bobble!",
+      "Make a rainbow with your arms!",
+      "Skate like you're on the moon!",
+      "Shake your whole body like a puppy!"
+    ];
+
+    const moveBox = document.getElementById("moveBox");
+    const moveButton = document.getElementById("moveButton");
+    const soundToggle = document.getElementById("soundToggle");
+    const partyToggle = document.getElementById("partyToggle");
+    const pulseLabel = document.getElementById("pulseLabel");
+    const confetti = document.querySelector(".confetti");
+
+    let soundOn = false;
+    let partyMode = false;
+    let partyInterval = null;
+
+    let audioCtx = null;
+
+    const createConfetti = () => {
+      const pieces = 30;
+      for (let i = 0; i < pieces; i += 1) {
+        const piece = document.createElement("span");
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.animationDelay = `${Math.random() * 6}s`;
+        piece.style.animationDuration = `${6 + Math.random() * 6}s`;
+        confetti.appendChild(piece);
+      }
+    };
+
+    const sparkleBurst = () => {
+      const sparkleCount = 8;
+      const box = moveBox.getBoundingClientRect();
+      for (let i = 0; i < sparkleCount; i += 1) {
+        const sparkle = document.createElement("div");
+        sparkle.className = "sparkle";
+        sparkle.style.left = `${box.left + box.width / 2 + (Math.random() * 120 - 60)}px`;
+        sparkle.style.top = `${box.top + box.height / 2 + (Math.random() * 40 - 20)}px`;
+        document.body.appendChild(sparkle);
+        sparkle.addEventListener("animationend", () => sparkle.remove());
+      }
+    };
+
+    const playSound = () => {
+      if (!soundOn) return;
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const oscillator = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      oscillator.type = "triangle";
+      oscillator.frequency.value = 520 + Math.random() * 240;
+      gain.gain.value = 0.12;
+      oscillator.connect(gain);
+      gain.connect(audioCtx.destination);
+      oscillator.start();
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+      oscillator.stop(audioCtx.currentTime + 0.3);
+    };
+
+    const pickMove = () => moves[Math.floor(Math.random() * moves.length)];
+
+    const showMove = () => {
+      moveBox.classList.remove("pop");
+      void moveBox.offsetWidth;
+      moveBox.textContent = pickMove();
+      moveBox.classList.add("pop");
+      sparkleBurst();
+      playSound();
+    };
+
+    const updateSoundToggle = () => {
+      soundToggle.textContent = soundOn ? "🔊 Sound On" : "🔇 Sound Off";
+      soundToggle.classList.toggle("active", soundOn);
+      soundToggle.setAttribute("aria-pressed", soundOn);
+    };
+
+    const updatePartyToggle = () => {
+      partyToggle.classList.toggle("active", partyMode);
+      partyToggle.setAttribute("aria-pressed", partyMode);
+      pulseLabel.hidden = !partyMode;
+      partyToggle.textContent = partyMode ? "🎵 Party Mode ON" : "✨ Dance Party Mode";
+    };
+
+    moveButton.addEventListener("click", showMove);
+
+    soundToggle.addEventListener("click", () => {
+      soundOn = !soundOn;
+      updateSoundToggle();
+      playSound();
+    });
+
+    partyToggle.addEventListener("click", () => {
+      partyMode = !partyMode;
+      updatePartyToggle();
+      if (partyMode) {
+        showMove();
+        partyInterval = setInterval(showMove, 10000);
+      } else if (partyInterval) {
+        clearInterval(partyInterval);
+      }
+    });
+
+    window.addEventListener("beforeunload", () => {
+      if (partyInterval) clearInterval(partyInterval);
+    });
+
+    createConfetti();
+    updateSoundToggle();
+    updatePartyToggle();
+  </script>
+</body>
+</html>
